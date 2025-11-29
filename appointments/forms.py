@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import Usuario, Paciente, Medico, Especialidad, Turno, HorarioAtencion
-from datetime import datetime, time
+from datetime import datetime, time, date
 
 class RegistroPacienteForm(UserCreationForm):
     first_name = forms.CharField(max_length=30, required=True, label='Nombre')
@@ -12,7 +12,13 @@ class RegistroPacienteForm(UserCreationForm):
     fecha_nacimiento = forms.DateField(
         required=True, 
         label='Fecha de Nacimiento',
-        widget=forms.DateInput(attrs={'type': 'date'})
+        input_formats=['%Y-%m-%d', '%d/%m/%Y', '%d-%m-%Y'],
+        widget=forms.DateInput(attrs={
+            'type': 'date',
+            'class': 'form-control',
+            'placeholder': 'dd/mm/aaaa',
+            'data-allow-past': 'true'
+        })
     )
     obra_social = forms.CharField(max_length=100, required=False, label='Obra Social')
     numero_afiliado = forms.CharField(max_length=50, required=False, label='Número de Afiliado')
